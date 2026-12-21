@@ -1,0 +1,14 @@
+torch
+transformers
+trl
+peft @ git+https://github.com/huggingface/peft.git
+bitsandbytes
+accelerate
+datasets
+huggingface_hub
+pandas
+matplotlib
+jupyter
+fastapi
+uvicorn
+prometheus-client
