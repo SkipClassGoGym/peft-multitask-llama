@@ -2,7 +2,7 @@
 
 import torch
 
-from src.common import generate, render_prompt, score_mcq
+from src.common import eval_config, generate, render_prompt, score_mcq
 from src.medqa.data import build_prompt, gold_answer
 
 
@@ -39,8 +39,11 @@ def predict(model, tokenizer, messages, *, explain=False, max_new_tokens=384):
     return answer, text + explanation, n_tokens
 
 
-def evaluate(model, tokenizer, df, out_path):
+def evaluate(model, tokenizer, df, out_path, *, checkpoint_id=None):
     """Chấm cả tập."""
     rows = df.to_dict("records")
+    config = eval_config(model, tokenizer, "medqa", checkpoint_id=checkpoint_id,
+                         decoding="logits_ABCD")
     return score_mcq(lambda prompt: predict(model, tokenizer, prompt),
-                     [build_prompt(r) for r in rows], [gold_answer(r) for r in rows], out_path)
+                     [build_prompt(r) for r in rows], [gold_answer(r) for r in rows], out_path,
+                     config=config)

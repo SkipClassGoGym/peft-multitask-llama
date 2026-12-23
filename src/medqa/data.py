@@ -1,5 +1,7 @@
 """MedMCQA: prompt, câu trả lời chuẩn và đáp án."""
 
+from numbers import Integral
+
 import pandas as pd
 
 SYSTEM_PROMPT = "You are a medical expert. Select the correct answer from the provided options, then give a concise and medically accurate explanation."
@@ -23,4 +25,8 @@ def build_completion(row):
 
 
 def gold_answer(row):
-    return "ABCD"[row["cop"]]
+    cop = row["cop"]
+    # Test gốc có cop = -1. Python sẽ đọc nhầm thành chữ D nếu dùng trực tiếp.
+    if isinstance(cop, bool) or not isinstance(cop, Integral) or not 0 <= cop <= 3:
+        raise ValueError(f"MedMCQA cần cop từ 0 đến 3, nhận {cop!r}. Kiểm tra file split.")
+    return "ABCD"[cop]
