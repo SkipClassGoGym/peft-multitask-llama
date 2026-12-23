@@ -27,7 +27,12 @@ Project02-PEFT-MQQA/
 │   ├── mathinstruct/      # train
 │   └── chat/              # train
 ├── notebooks/             # 00 smoke test → 06 so sánh PEFT (chạy trên Colab)
-├── src/                   # data.py, evaluate.py, infer.py (dùng chung cho Colab và local)
+├── src/                   # dùng chung cho Colab và local
+│   ├── medqa/             # data.py, evaluate.py
+│   ├── mathqa/            # data.py, evaluate.py
+│   ├── chat/              # data.py, evaluate.py
+│   └── common.py          # dựng prompt, sinh chữ, vòng lặp chấm MCQ
+├── tests/                 # python -m tests.test_eval
 ├── configs/               # hyperparams LoRA / QLoRA / TinyLoRA
 ├── monitor/               # Prometheus + Grafana (docker compose)
 └── outputs/               # adapters/{medqa,mathqa,chat}, logs (không commit)

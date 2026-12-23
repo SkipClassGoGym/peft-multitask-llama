@@ -8,3 +8,5 @@ outputs/*
 wandb/
 tutorial.md
 docs/
+/history_ans.md
+/Log_claude_done.md
